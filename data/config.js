@@ -7,5 +7,5 @@ window.DEMO_CONFIG = {
  initialResources:{life:12,maxLife:12,hope:6,ingots:10},
  initialSquad:['vanguard','guard','sniper'],
  autoSave:true,
- coordinateOrigin:{latitudeMinutes:2174,longitudeMinutes:567,x:8,y:49,minutesPerUnit:1}
+ coordinateOrigin:{latitudeMinutes:2154,longitudeMinutes:871,x:8,y:49,minutesPerUnit:1} // 马耳他瓦莱塔附近：N 35°54′ / E 14°31′
 };
