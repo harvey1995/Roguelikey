@@ -156,3 +156,6 @@ body{background:rgb(var(--ui-ground-rgb));color:var(--ink)}
 .operator-ownership.acquired{color:var(--gold);border-color:rgba(var(--ui-accent-rgb),.45)}
 .operator-card.unowned>.operator-portrait{opacity:.55}
 @media(max-width:760px){.squad-mini>.operator-portrait{width:35px;height:42px}.operator-card>.operator-portrait{height:150px}.deploy-card>.operator-portrait{width:34px;height:40px;position:absolute;left:5px;top:5px}.operator-ownership{top:7px;right:7px;padding:3px 6px;font-size:.6rem}}
+
+/* Stop inner scroll boundaries from passing wheel/touch scrolling to the page. */
+.modal,.editor-body{overscroll-behavior:contain}
