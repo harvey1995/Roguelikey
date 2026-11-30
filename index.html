@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b181c">
+  <meta name="description" content="火山假日：明日方舟集成战略同人交互 Demo。探索路线、部署干员，并编辑属于你的旅程。">
+  <title>火山假日 · 集成战略</title>
+  <link rel="icon" href="assets/icons/emblem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=3.4.3">
+  <link rel="stylesheet" href="css/themes.css?v=3.4.3">
+  <script defer src="data/config.js?v=3.4.3"></script>
+  <script defer src="data/assets-inline.js?v=3.4.3"></script>
+  <script defer src="data/assets.js?v=3.4.3"></script>
+  <script defer src="data/copy.js?v=3.4.3"></script>
+  <script defer src="data/maps.js?v=3.4.3"></script>
+  <script defer src="data/operators.js?v=3.4.3"></script>
+  <script defer src="data/theme-packs.js?v=3.4.3"></script>
+  <script defer src="data/themes.js?v=3.4.3"></script>
+  <script defer src="js/engine.js?v=3.4.3"></script>
+  <script defer src="js/battle.js?v=3.4.3"></script>
+  <script defer src="js/editor.js?v=3.4.3"></script>
+  <script defer src="js/app.js?v=3.4.3"></script>
+</head>
+<body>
+  <div class="world-bg" aria-hidden="true"><img id="world-background-image" alt=""></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="旅程概览"><img data-asset="icons/emblem.svg" src="assets/icons/emblem.svg" alt=""><span><b data-copy="brand">火山假日</b><small data-copy="brandIdentifier">STEAM &amp; DAYDREAMS</small></span><span class="demo-tag">FAN DEMO</span></a>
+      <div class="resources" id="resources"></div>
+      <button class="icon-button" id="help-button" aria-label="指南" title="指南">?</button>
+      <button class="icon-button" id="restart-button" aria-label="重新开始" title="重新开始"><span class="icon" data-icon="restart"></span></button>
+    </header>
+    <div class="game-layout">
+      <aside class="sidebar">
+        <div class="expedition-label">EXPEDITION / 远眺</div>
+        <h1 data-copy="expeditionTitle">云间小憩</h1>
+        <p class="sidebar-sub" data-copy="expeditionSubtitle">让蒸汽带走尚未说出口的梦。</p>
+        <div class="chapter-list" id="chapters"></div>
+        <div class="sidebar-section-heading"><span>行动编队</span><button class="text-button" id="squad-button">查看编队 <span>+</span></button></div>
+        <div class="squad-list" id="squad-list"></div>
+        <button class="relic-card" id="relic-button"><span class="relic-symbol" data-icon="relic"></span><span><small>随行收藏品</small><b id="relic-count">01 件</b></span><span class="relic-plus">+</span></button>
+        <div class="side-bottom"><span class="coordinate" id="current-coordinate">N 36° 14′ / E 09° 27′</span><p data-copy="sideQuote">山巅有云，街角有歌。<br>假期足够容纳一次远行。</p><span class="side-line"></span><small>RHODES ISLAND · FIELD ARCHIVE</small></div>
+      </aside>
+      <main class="map-main">
+        <div class="map-heading"><div><div class="eyebrow" id="floor-eyebrow">LAYER 01 / STEAM AND DAYLIGHT</div><h2 id="floor-title">温泉风情街</h2><p id="floor-subtitle">穿过晨雾，沿着小镇风铃开始这场假日。</p></div><div class="exploration"><span>当前探索</span><b id="explore-number">00<span>%</span></b><div><i id="explore-bar"></i></div></div></div>
+        <div class="map-scroll" id="map-scroll" role="region" aria-label="探索路线地图" tabindex="0"><div class="map-canvas" id="map-canvas"><div class="map-watermark" aria-hidden="true"><span data-copy="mapWatermark">LET DREAMS DRIFT.</span></div><div class="map-label-band"><div class="map-start-label"><span data-copy="mapStartIdentifier">CHECK IN</span><b data-copy="mapStart">假日入口</b></div><div class="map-end-label"><span data-copy="mapEndIdentifier">ABOVE THE CLOUDS</span><b data-copy="mapEnd">云上远方</b></div></div><svg id="map-lines" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"></svg><div id="map-nodes"></div></div></div>
+        <div id="node-detail" class="node-detail"></div>
+        <div class="map-bottom"><div class="legend" id="legend"></div><button class="text-button log-button" id="log-button"><span data-icon="log"></span> 回忆</button></div>
+      </main>
+    </div>
+    <footer class="statusbar"><span><i></i> <span>通讯连接正常</span> <span class="footer-divider">/</span> <span id="save-status">坐标已自动保存</span></span><span class="footer-right"><button hidden id="debug-entry" class="debug-entry" title="调试模式（快捷键 Ctrl / ⌘ + Shift + D）"><span data-icon="settings"></span> 调试模式</button></span></footer>
+  </div>
+  <div id="modal-root"></div>
+  <div id="editor-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+</body>
+</html>

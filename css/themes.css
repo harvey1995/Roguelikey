@@ -1,0 +1,158 @@
+@charset "UTF-8";
+/* Theme-package colors are applied by Game.applyTheme; these defaults match blue. */
+:root{--ui-ground-rgb:7,19,23;--ui-panel-rgb:11,26,32;--ui-surface-rgb:19,44,50;--ui-raised-rgb:36,63,72;--ui-field-rgb:7,27,35;--ui-border-rgb:173,205,207;--ui-route-rgb:155,181,178;--ui-muted-rgb:145,166,170;--ui-accent-rgb:217,196,160;--ui-cyan-rgb:135,212,207;--ui-text-rgb:232,237,235;--ui-on-accent:#16292b}
+
+/* Labels belong to the scrollable map, below the route drawing. */
+.map-canvas>.map-label-band{position:absolute;inset:auto 18px 7%;z-index:0;min-height:0;padding:0;pointer-events:none;gap:24px}
+.map-label-band .map-start-label,.map-label-band .map-end-label{color:rgba(var(--ui-muted-rgb),.85);line-height:1.7}
+.map-label-band b{color:rgba(var(--ui-text-rgb),.68);font-weight:400;line-height:1.6}
+#map-lines,#map-nodes{z-index:1;height:84%}
+.map-watermark{color:rgba(var(--ui-text-rgb),.025)}
+.map-canvas:before{background-image:radial-gradient(rgba(var(--ui-border-rgb),.14) .7px,transparent .7px)}
+
+/* App chrome, route states and game dialogs share the selected package. */
+body{background:rgb(var(--ui-ground-rgb));color:var(--ink)}
+:root[data-theme] .world-bg{background:rgb(var(--ui-ground-rgb))!important}
+:root[data-theme] .world-bg:after{background:linear-gradient(90deg,rgba(var(--ui-ground-rgb),.28),rgba(var(--ui-ground-rgb),.57) 43%,rgba(var(--ui-ground-rgb),.4)),linear-gradient(0deg,rgba(var(--ui-ground-rgb),.94),transparent 72%,rgba(var(--ui-ground-rgb),.35))}
+.topbar{background:rgba(var(--ui-panel-rgb),.68)}
+.sidebar{background:linear-gradient(180deg,rgba(var(--ui-surface-rgb),.64),rgba(var(--ui-ground-rgb),.52))}
+.statusbar{background:rgba(var(--ui-ground-rgb),.88);color:var(--muted)}
+.statusbar i{background:var(--cyan)}
+.brand small,.demo-tag,.eyebrow,.chapter-item,.sidebar-sub,.side-bottom p,.side-bottom>small,.coordinate,.map-heading p,.exploration>span,.resource small,.squad-mini small,.relic-card small,.text-button,.icon-button{color:var(--muted)}
+.demo-tag{border-color:rgba(var(--ui-border-rgb),.4)}
+.chapter-item.active{color:var(--gold)}.chapter-item.done{color:var(--cyan)}
+.chapter-item>span{border-color:rgba(var(--ui-border-rgb),.33)}
+.chapter-item.active>span{border-color:var(--gold);background:rgba(var(--ui-accent-rgb),.1)}
+.resource,.relic-card{background:rgba(var(--ui-surface-rgb),.36);border-color:var(--line)}
+.icon-button{border-color:var(--line)}.icon-button:hover{background:rgba(var(--ui-raised-rgb),.45)}
+.squad-mini{background:rgba(var(--ui-surface-rgb),.7);border-left-color:var(--line)}
+.squad-mini b,.relic-card b{color:var(--ink)}
+.squad-list,.map-scroll{scrollbar-color:rgba(var(--ui-border-rgb),.4) transparent}
+.route-line{stroke:rgba(var(--ui-route-rgb),.3)}
+.route-line.open{stroke:rgba(var(--ui-accent-rgb),.65)}
+.route-line.traveled{stroke:rgba(var(--ui-cyan-rgb),.58)}
+.map-node .node-diamond,.map-node.boss .node-diamond{background:rgba(var(--ui-surface-rgb),.94);border-color:rgba(var(--ui-border-rgb),.56);color:var(--muted);box-shadow:0 5px 18px #0004}
+.map-node>span:last-child{color:var(--muted)}
+.map-node.available .node-diamond{border-color:var(--gold);color:var(--gold);background:rgb(var(--ui-raised-rgb))}
+.map-node.available .node-diamond:after{border-color:rgba(var(--ui-accent-rgb),.27)}
+.map-node.selected .node-diamond,.map-node.available.selected .node-diamond{background:var(--gold);color:var(--ui-on-accent);border-color:var(--gold);box-shadow:0 0 30px rgba(var(--ui-accent-rgb),.15)}
+.map-node.available>span:last-child,.map-node.selected>span:last-child{color:var(--gold)}
+.map-node.locked.selected .node-diamond{background:rgb(var(--ui-raised-rgb));color:var(--ink);border-color:rgba(var(--ui-border-rgb),.6);box-shadow:none}
+.map-node.locked.selected>span:last-child{color:var(--ink)}
+.map-node.visited .node-diamond,.map-node.visited.selected .node-diamond{background:rgba(var(--ui-cyan-rgb),.15);border-color:var(--cyan);color:var(--cyan)}
+.map-node.visited .node-diamond:before{background:var(--cyan);color:var(--ui-on-accent)}
+.map-node.in-progress .node-diamond{background:rgb(var(--ui-raised-rgb));border-color:var(--gold);color:var(--gold);box-shadow:0 0 22px rgba(var(--ui-accent-rgb),.15)}
+.map-node.in-progress>span:last-child{color:var(--gold)}
+.map-node:hover .node-diamond{box-shadow:0 0 24px rgba(var(--ui-cyan-rgb),.25)}
+.node-status-marker{background:var(--gold);color:var(--ui-on-accent);box-shadow:0 0 0 2px rgb(var(--ui-panel-rgb))}
+.node-detail{background:rgba(var(--ui-surface-rgb),.77);border-color:rgba(var(--ui-border-rgb),.25);border-left-color:var(--gold)}
+.detail-copy p,.legend,.detail-badge{color:var(--muted)}
+.detail-copy small{color:var(--gold)}
+.map-bottom,.sidebar-section-heading{border-color:var(--line)}
+.primary-button{background:var(--gold);color:var(--ui-on-accent);border-color:var(--gold)}
+.secondary-button{background:rgba(var(--ui-surface-rgb),.65);color:var(--ink);border-color:rgba(var(--ui-border-rgb),.38)}
+.danger-button{background:rgba(113,53,51,.27);color:#edb0a5;border-color:rgba(220,133,121,.42)}
+.toast{background:var(--ink);color:rgb(var(--ui-ground-rgb));border-color:rgba(var(--ui-border-rgb),.5)}
+.debug-entry{color:var(--muted)}.debug-entry:hover,.debug-entry.unlocked{color:var(--gold)}
+.modal-backdrop,.editor-backdrop{background:rgba(var(--ui-ground-rgb),.76)}
+.modal,.editor{background:var(--panel);color:var(--ink);border-color:rgba(var(--ui-border-rgb),.4)}
+.modal-header,.editor-header,.editor-tabs,.editor-footer{border-color:var(--line)}
+.modal-header small,.editor-header small{color:var(--cyan)}
+.modal-body>p,.guide-step p,.operator-info p,.relic-item p,.log-list li,.event-visual~p{color:var(--muted)}
+.close-button{color:var(--muted)}
+.operator-card,.reward-tile,.relic-item{background:rgba(var(--ui-field-rgb),.65);border-color:var(--line)}
+.operator-info small,.reward-tile b{color:var(--gold)}
+.operator-info b,.choice-button b,.guide-step b,.relic-item b{color:var(--ink)}
+.choice-button{background:rgba(var(--ui-surface-rgb),.8);border-color:rgba(var(--ui-border-rgb),.3);color:var(--ink)}
+.choice-button:hover:not(:disabled){background:rgb(var(--ui-raised-rgb));border-color:var(--gold)}
+.choice-button small,.reward-tile small,.log-list small,.hint,.editor-note{color:var(--muted)}
+.log-list li{border-color:var(--line)}
+
+/* Battle controls and board tint retain independent artwork beneath the UI. */
+.battle-toolbar,.battle-controls button{background:rgba(var(--ui-surface-rgb),.65);border-color:var(--line)}
+.battle-controls button,.battle-hint{color:var(--ink)}
+.battle-toolbar small{color:var(--muted)}
+.battle-field{background-image:linear-gradient(rgba(var(--ui-ground-rgb),.78),rgba(var(--ui-surface-rgb),.8)),var(--battle-bg);border-color:rgba(var(--ui-border-rgb),.5)}
+.battle-tile{border-color:rgba(var(--ui-border-rgb),.22)}
+.battle-tile.high{background:rgba(var(--ui-raised-rgb),.48);border-color:rgba(var(--ui-border-rgb),.25)}
+.tile-high-mark{color:rgba(var(--ui-text-rgb),.25)}
+.battle-tile.in-range{background:rgba(var(--ui-cyan-rgb),.2);box-shadow:inset 0 0 0 1px rgba(var(--ui-cyan-rgb),.35)}
+.battle-tile.pending-tile{background:rgba(var(--ui-accent-rgb),.2)}
+.battle-tile:hover{background:rgba(var(--ui-accent-rgb),.16)}
+.deploy-card{background:rgba(var(--ui-surface-rgb),.75);border-color:rgba(var(--ui-border-rgb),.4);color:var(--ink)}
+.deploy-card.selected{border-color:var(--gold);background:rgb(var(--ui-raised-rgb))}
+.deploy-card small{color:var(--muted)}
+.direction-picker,.unit-menu{background:rgba(var(--ui-field-rgb),.96);border-color:rgba(var(--ui-border-rgb),.5)}
+.direction-button,.unit-menu button{background:rgb(var(--ui-raised-rgb));border-color:rgba(var(--ui-border-rgb),.45)}
+.direction-button:hover,.direction-button:focus-visible{background:var(--gold);color:var(--ui-on-accent)}
+.direction-cancel{color:var(--muted)}
+
+/* The same palette covers every workspace surface, field and preview. */
+.editor-header,.editor-footer{background:rgba(var(--ui-panel-rgb),.98)}
+.editor-tabs button{color:var(--muted)}
+.editor-tabs button.active{color:var(--gold);border-color:var(--gold)}
+.property-section,.editor-section{background:rgba(var(--ui-surface-rgb),.25);border-color:var(--line)}
+.editor-section-title,.property-section .editor-section-title{color:var(--ink)}
+.form-field>span,.editor .form-field>span,.option-resource-grid,.journey-preview p,.journey-detail-lines{color:var(--muted)}
+.form-field input,.form-field textarea,.form-field select,.editor .form-field input,.editor .form-field select,.editor .form-field textarea,.option-resource-grid input{background-color:rgb(var(--ui-field-rgb));color:var(--ink);border-color:rgba(var(--ui-border-rgb),.42)}
+.editor-map{background-color:rgb(var(--ui-surface-rgb));background-image:radial-gradient(rgba(var(--ui-border-rgb),.15) 1px,transparent 1px)}
+.editor-map-stage>svg line{stroke:rgba(var(--ui-border-rgb),.35)}
+.editor-node{background:rgb(var(--ui-raised-rgb));color:var(--muted);border-color:rgba(var(--ui-border-rgb),.55)}
+.editor-node.active{background:var(--gold);color:var(--ui-on-accent);border-color:var(--gold)}
+.editor-node .editor-node-id,.editor-node .editor-node-title{color:var(--muted)}
+.editor-node.active .editor-node-id{color:var(--gold)}
+.link-check{background:rgba(var(--ui-surface-rgb),.65);border-color:var(--line);color:var(--muted)}
+.link-check:has(input:checked){border-color:rgba(var(--ui-accent-rgb),.4);color:var(--gold)}
+.event-option,.journey-step{background:rgba(var(--ui-surface-rgb),.75);border-color:var(--line)}
+.event-option.active,.journey-step.active{border-color:var(--gold);background:rgba(var(--ui-raised-rgb),.75)}
+.event-option small,.journey-step small{color:var(--muted)}
+.option-edit-box,.journey-preview{background:rgb(var(--ui-surface-rgb));border-color:rgba(var(--ui-border-rgb),.4)}
+.journey-preview-resources{color:var(--ink)}
+@media(max-width:760px){.map-canvas>.map-label-band{inset:auto 16px 6%;gap:20px}.map-label-band .map-start-label,.map-label-band .map-end-label{font-size:.5rem}.map-label-band b{font-size:.7rem}}
+.battle-status,.battle-instruction{color:var(--muted)}
+.battle-tile{background:rgba(var(--ui-surface-rgb),.35)}
+.battle-tile.path{background:rgba(var(--ui-raised-rgb),.35)}
+.battle-tile.high{background:rgba(var(--ui-raised-rgb),.48)}
+.battle-tile.deployable{background:rgba(var(--ui-cyan-rgb),.2);box-shadow:inset 0 0 0 1px rgba(var(--ui-cyan-rgb),.55)}
+.battle-tile.in-range{background:rgba(var(--ui-cyan-rgb),.2);box-shadow:inset 0 0 0 1px rgba(var(--ui-cyan-rgb),.35)}
+.battle-tile.pending-tile{background:rgba(var(--ui-accent-rgb),.2);box-shadow:inset 0 0 0 2px var(--gold)}
+.battle-overlay{background:rgba(var(--ui-field-rgb),.75)}
+.editor-map{border-color:rgba(var(--ui-border-rgb),.4)}
+.editor-section p{color:var(--muted)}
+.editor-section code{background:rgb(var(--ui-field-rgb));color:var(--cyan)}
+
+@media(max-width:760px){#map-lines,#map-nodes{height:80%}}
+
+/* Keep the UI crisp while softening the independent scenery layer. */
+.world-bg>img{inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);filter:blur(3px)}
+:root{--narrative-font:serif}
+.side-bottom p,.map-watermark{font-family:var(--narrative-font);font-weight:400}
+.map-watermark{letter-spacing:.05em}
+.coordinate{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Match the completed-node marker: a plain filled disc without an outer ring. */
+.node-status-marker{right:-7px;top:-7px;width:15px;height:15px;border:0;box-shadow:none}
+.node-diamond .node-status-marker .ui-icon{width:11px;height:11px;stroke-width:1.25}
+.debug-entry[hidden]{display:none!important}
+
+.layer-summary-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px;margin:25px auto}
+.layer-summary-stats .reward-tile{min-width:0;padding:18px 12px}
+.layer-summary-stats small{display:block}
+@media(max-width:760px){.layer-summary-stats{gap:8px}.layer-summary-stats .reward-tile{padding:15px 8px}.layer-summary-stats small{font-size:.7rem}}
+
+/* One centered, responsive watermark region for every theme. */
+.map-watermark{inset:0 20%;width:auto;height:auto;display:grid;place-items:center;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.map-watermark>span{display:block;width:100%;min-width:0;max-width:100%;white-space:normal;text-align:center}
+/* A single transparent SVG per operator supplies an alpha mask; color is theme-owned. */
+.operator-portrait{display:block;position:relative;flex:none;color:var(--gold);overflow:hidden;isolation:isolate}
+.operator-portrait:before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask-image:var(--portrait-image);mask-image:var(--portrait-image);-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mask-mode:alpha;pointer-events:none}
+.operator-portrait>img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:100%;max-height:100%;margin:0!important;opacity:0!important;float:none!important;pointer-events:none}
+.squad-mini>.operator-portrait{width:49px;height:51px}
+.operator-card>.operator-portrait{width:100%;height:165px}
+.deploy-card>.operator-portrait{width:39px;height:51px}
+.deployed-unit>.operator-portrait{position:absolute;inset:0;width:100%;height:100%}
+.deployed-unit .operator-label{background:rgba(var(--ui-ground-rgb),.7)}
+.operator-ownership{position:absolute;right:10px;top:10px;z-index:2;padding:4px 8px;font-size:.65rem;letter-spacing:.05em;border:1px solid var(--line);background:rgba(var(--ui-field-rgb),.9);color:var(--muted)}
+.operator-ownership.acquired{color:var(--gold);border-color:rgba(var(--ui-accent-rgb),.45)}
+.operator-card.unowned>.operator-portrait{opacity:.55}
+@media(max-width:760px){.squad-mini>.operator-portrait{width:35px;height:42px}.operator-card>.operator-portrait{height:150px}.deploy-card>.operator-portrait{width:34px;height:40px;position:absolute;left:5px;top:5px}.operator-ownership{top:7px;right:7px;padding:3px 6px;font-size:.6rem}}
