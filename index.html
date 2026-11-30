@@ -1,31 +1,63 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="is-loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b181c">
   <meta name="description" content="火山假日：明日方舟集成战略同人交互 Demo。探索路线、部署干员，并编辑属于你的旅程。">
   <title>火山假日 · 集成战略</title>
+  <style id="startup-styles">
+    :root{--loading-ground:31,22,32;--loading-accent:237,194,183;--loading-ink:250,236,232}
+    html.is-loading,html.is-loading body{background:rgb(var(--loading-ground));margin:0;overflow:hidden}
+    .is-loading .app-shell,.is-loading .world-bg,.is-loading .noise,.is-loading #modal-root,.is-loading #editor-root,.is-loading #toast{visibility:hidden}
+    .startup-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgb(var(--loading-ground));color:rgb(var(--loading-ink));font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;opacity:1;transition:opacity .18s ease-out}
+    .startup-loader[hidden]{display:none}.startup-loader.is-leaving{opacity:0;pointer-events:none}
+    .startup-loader-content{display:grid;justify-items:center;gap:22px;padding:24px;text-align:center}
+    .startup-ring{width:44px;height:44px;box-sizing:border-box;border:1px solid rgba(var(--loading-accent),.18);border-top-color:rgb(var(--loading-accent));border-radius:50%;animation:startup-spin 1.2s linear infinite}
+    .startup-loader p{margin:0;font-size:14px;line-height:1.8;letter-spacing:.16em;color:rgba(var(--loading-ink),.72)}
+    .startup-retry{padding:9px 18px;border:1px solid rgba(var(--loading-accent),.4);background:transparent;color:rgb(var(--loading-accent));font:inherit;font-size:14px;cursor:pointer}
+    .startup-retry[hidden]{display:none}.startup-retry:focus-visible{outline:2px solid rgb(var(--loading-accent));outline-offset:4px}
+    @keyframes startup-spin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.startup-ring{animation:none}.startup-loader{transition:none}}
+  </style>
+  <script>
+    // Restore only the loading screen's last colors before external files arrive.
+    window.DEMO_LOADING=(()=>{
+      const root=document.documentElement,key='roguelikey:loading:'+new URL('.',document.baseURI).pathname;let previous='';
+      const valid=value=>typeof value==='string'&&/^\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*$/.test(value)&&value.split(',').every(n=>Number(n)<=255);
+      function setColors(colors){
+        const saved={};for(const [name,field]of Object.entries({ground:'ui-ground-rgb',accent:'ui-accent-rgb',ink:'ui-text-rgb'}))if(valid(colors?.[field])){saved[field]=colors[field];root.style.setProperty('--loading-'+name,colors[field]);}
+        if(Object.keys(saved).length!==3)return;const value=JSON.stringify(saved);if(value===previous)return;previous=value;try{localStorage.setItem(key,value);}catch{}
+      }
+      try{const value=localStorage.getItem(key);previous=value||'';if(value)setColors(JSON.parse(value));}catch{}
+      return{setColors};
+    })();
+  </script>
   <link rel="icon" href="assets/icons/emblem.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=3.5">
-  <link rel="stylesheet" href="css/themes.css?v=3.5">
-  <script defer src="data/config.js?v=3.5"></script>
-  <script defer src="data/assets-inline.js?v=3.5"></script>
-  <script defer src="data/assets.js?v=3.5"></script>
-  <script defer src="data/copy.js?v=3.5"></script>
-  <script defer src="data/maps.js?v=3.5"></script>
-  <script defer src="data/operators.js?v=3.5"></script>
-  <script defer src="data/theme-packs.js?v=3.5"></script>
-  <script defer src="data/themes.js?v=3.5"></script>
-  <script defer src="js/engine.js?v=3.5"></script>
-  <script defer src="js/battle.js?v=3.5"></script>
-  <script defer src="js/editor.js?v=3.5"></script>
-  <script defer src="js/app.js?v=3.5"></script>
+  <link rel="stylesheet" href="css/style.css?v=3.6">
+  <link rel="stylesheet" href="css/themes.css?v=3.6">
+  <script defer src="data/config.js?v=3.6"></script>
+  <script defer src="js/loading.js?v=3.6"></script>
+  <script defer src="data/assets-inline.js?v=3.6"></script>
+  <script defer src="data/assets.js?v=3.6"></script>
+  <script defer src="data/copy.js?v=3.6"></script>
+  <script defer src="data/maps.js?v=3.6"></script>
+  <script defer src="data/operators.js?v=3.6"></script>
+  <script defer src="data/theme-packs.js?v=3.6"></script>
+  <script defer src="data/themes.js?v=3.6"></script>
+  <script defer src="js/engine.js?v=3.6"></script>
+  <script defer src="js/battle.js?v=3.6"></script>
+  <script defer src="js/editor.js?v=3.6"></script>
+  <script defer src="js/app.js?v=3.6"></script>
 </head>
 <body>
+  <div id="startup-loader" class="startup-loader" role="status" aria-live="polite">
+    <div class="startup-loader-content"><span class="startup-ring" aria-hidden="true"></span><p id="startup-message">正在载入…</p><button id="startup-retry" class="startup-retry" type="button" hidden>重新载入</button></div>
+  </div>
+  <noscript><style>.startup-ring{display:none}#startup-message{display:none}</style><div style="position:fixed;inset:0;z-index:1001;display:grid;place-items:center;background:#1f1620;color:#faece8;font:16px system-ui;padding:24px;text-align:center">请启用 JavaScript 后重新载入。</div></noscript>
   <div class="world-bg" aria-hidden="true"><img id="world-background-image" alt=""></div>
   <div class="noise" aria-hidden="true"></div>
-  <div class="app-shell">
+  <div class="app-shell" inert aria-busy="true">
     <header class="topbar">
       <a class="brand" href="#" id="brand-home" aria-label="旅程概览"><img data-asset="icons/emblem.svg" src="assets/icons/emblem.svg" alt=""><span><b data-copy="brand">火山假日</b><small data-copy="brandIdentifier">STEAM &amp; DAYDREAMS</small></span></a>
       <div class="resources" id="resources"></div>
