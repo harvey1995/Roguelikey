@@ -40,3 +40,36 @@
 .property-toolbar{display:block}.property-toolbar>.form-field{width:100%;margin:0}.field-control-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;width:100%}.field-control-row>select{width:100%;min-width:0;text-overflow:ellipsis}.field-control-row>button{min-height:44px;padding:10px 22px;font-size:.8rem;white-space:nowrap}
 @media(max-width:760px){.node-diamond>.ui-icon,.map-node.boss .node-diamond>.ui-icon{width:21px;height:21px}.editor-node>.ui-icon{width:17px;height:17px}.property-toolbar>.form-field{margin:0}.field-control-row{gap:7px}.field-control-row>button{min-height:42px;font-size:.75rem;padding:8px 12px}}
 .detail-symbol>.ui-icon{width:32px;height:32px;stroke-width:1.65}.legend .ui-icon{stroke-width:1.65}
+/* v4 workspace: one content width and shared journey/editor controls. */
+.editor .property-section,.editor .editor-section{width:100%;max-width:none;margin:0 0 24px;padding:24px}
+.editor .copy-section{max-width:none;margin-left:0;margin-right:0}
+.editor .form-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.editor .form-field,.editor .form-row .form-field{min-width:0}
+.editor .form-field input,.editor .form-field select,.editor .form-field textarea{width:100%;max-width:100%;box-sizing:border-box}
+.editor .import-text{min-height:160px;resize:vertical}
+.editor-header{justify-content:space-between}
+.editor-heading{min-width:0}
+.editor-header-actions{display:flex;align-items:center;gap:18px;margin-left:auto;flex-shrink:0}
+.editor-header-actions .dirty-mark{white-space:nowrap}
+.editor-step-controls{display:flex;align-items:center;gap:10px}
+.editor-step-controls .secondary-button,.editor-footer .secondary-button{min-height:40px;padding:9px 17px;font-size:.8rem;letter-spacing:.08em;gap:10px}
+.editor-step-controls .secondary-button svg,.editor-footer .secondary-button svg{width:16px;height:16px;display:block;flex:none}
+.editor-step-controls .close-button{flex:none}
+.editor .config-actions{gap:8px}
+.editor .config-actions .secondary-button{margin:0}
+.editor .option-actions .secondary-button{margin:0}
+.editor .copy-result-box textarea{width:100%;max-width:100%;min-width:0;overflow:auto}
+.editor-footer .hint{flex:1 1 300px;margin:0}
+@media(max-width:760px){
+ .editor .property-section,.editor .editor-section{padding:16px;margin-bottom:16px}
+ .editor .form-row{grid-template-columns:minmax(0,1fr);gap:0}
+ .editor-header{flex-wrap:wrap;gap:12px}
+ .editor-heading{flex:1 1 100%}
+ .editor-header-actions{width:100%;margin-left:0;gap:8px}
+ .editor-header-actions .dirty-mark{margin-right:auto;font-size:.65rem}
+ .editor-step-controls{gap:7px}
+ .editor-step-controls .secondary-button,.editor-footer .secondary-button{min-height:37px;padding:8px 10px;font-size:.7rem;gap:7px}
+ .editor-step-controls .secondary-button svg,.editor-footer .secondary-button svg{display:block;width:16px;height:16px}
+ .editor .config-actions .secondary-button{padding:8px 12px;font-size:.75rem}
+ .editor-footer .hint{flex:1 1 100%}
+}

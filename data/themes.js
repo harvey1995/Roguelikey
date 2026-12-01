@@ -1,14 +1,12 @@
-/* Complete theme packages; deploy-time map/copy overrides remain theme-local. */
+/* Assemble runtime themes from the single published content file. */
 window.DEMO_THEMES=(()=>{
- const clone=v=>JSON.parse(JSON.stringify(v)),themes=clone(window.DEMO_THEME_PACKS);
- themes.blue.maps=clone(window.DEMO_MAPS||themes.blue.maps);
- themes.blue.copy={...themes.blue.copy,...window.DEMO_COPY};
- themes.blue.nextFloorSerial=window.DEMO_MAP_META?.nextFloorSerial||themes.blue.nextFloorSerial;
- for(const[id,t]of Object.entries(themes)){
-  const map=window.DEMO_THEME_MAPS?.[id];
-  if(map){t.maps=clone(map.maps);t.nextFloorSerial=map.nextFloorSerial;if(map.background)t.background=map.background;if(map.colors)t.colors={...t.colors,...clone(map.colors)};}
-  if(window.DEMO_THEME_COPY?.[id])t.copy={...t.copy,...clone(window.DEMO_THEME_COPY[id])};
-  delete t.copy.footerStatus;
- }
- return themes;
+ const content=window.DEMO_CONTENT,clone=value=>JSON.parse(JSON.stringify(value));
+ if(content?.format!=='abyssal-echo-config'||content.schemaVersion!==3||!content.profiles)throw Error('默认内容配置格式无效，请检查 data/content.js。');
+ const labels={volcano:['其一 · 火山假日','火山假日'],lime:['其二 · 酸橙行旅','酸橙行旅'],blue:['其三 · 深蓝回响','深蓝回响']};
+ return Object.fromEntries(Object.entries(labels).map(([id,[name,short]])=>{
+  const profile=content.profiles[id];
+  if(!Array.isArray(profile?.maps)||!profile.copy||!profile.colors||!profile.background)throw Error(`默认内容缺少 ${short} 的完整配置。`);
+  const theme={...clone(profile),id,name,short};delete theme.copy.footerStatus;
+  return[id,theme];
+ }));
 })();
