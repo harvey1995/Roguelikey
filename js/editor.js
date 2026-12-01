@@ -1,6 +1,6 @@
 'use strict';
 window.Editor=(()=>{
- const G=Game,E=G.escape,D={unlocked:false,tab:'map',floor:0,node:null,history:[],cursor:0,optionDraft:null,optionIndex:null,optionDirty:false,inspect:null,copyResult:'',copyName:'',showImport:false,inputs:{}};
+ const G=Game,E=G.escape,D={revealed:false,unlocked:false,tab:'map',floor:0,node:null,history:[],cursor:0,optionDraft:null,optionIndex:null,optionDirty:false,inspect:null,copyResult:'',copyName:'',showImport:false,inputs:{}};
  const fields=[['brand','主标题'],['brandIdentifier','标识'],['expeditionTitle','远征标题'],['expeditionSubtitle','远征副标题'],['sideQuote','侧栏寄语'],['mapHint','地图提示'],['mapStart','地图起点'],['mapStartIdentifier','标识'],['mapEnd','地图终点'],['mapEndIdentifier','标识'],['mapWatermark','地图水印'],['enterBattle','进入作战按钮'],['enterEvent','进入节点按钮'],['resumeNode','继续进入按钮'],['unavailable','未抵达按钮'],['blocked','无法进入按钮'],['completed','已完成节点按钮'],['victoryTitle','作战结算标题'],['victoryBody','作战结算文案'],['layerTitle','层间结算标题'],['layerBody','层间结算正文'],['endingTitle','远征结局标题'],['endingBody','远征结局正文'],['failureTitle','失败标题'],['failureBody','失败正文']];
  const f=()=>D.draft.maps[D.floor],n=()=>f().nodes.find(n=>n.id===D.node),isDirty=()=>JSON.stringify(D.draft)!==D.baseline;
  function field(label,control,cls=''){const marked=/aria-label=/.test(control)?control:control.replace(/<(input|select|textarea)\b/,`<$1 aria-label="${E(label)}"`);return `<label class="form-field ${cls}"><span>${label}</span>${marked}</label>`;}
@@ -16,16 +16,17 @@ window.Editor=(()=>{
  D.redo=()=>{if(D.cursor<D.history.length)restore(D.history[D.cursor++].after);};
  function repairSelection(){D.floor=Math.max(0,Math.min(D.floor,D.draft.maps.length-1));if(!n()){D.node=f().start;D.optionDraft=null;D.optionIndex=null;D.optionDirty=false;}}
  function controlRow(label,select,buttons){return `<div class="form-field grow-field"><span>${label}</span><div class="field-control-row">${select}${buttons}</div></div>`;}
+ D.entryVisible=()=>G.debugEnabled()&&D.revealed;
  D.request=()=>{
-  if(!G.debugEnabled())return;
-  if(D.unlocked){D.open();return;}
+  if(!D.entryVisible()||G.$('.editor')||G.$('.modal'))return;
+  D.unlocked=false;
   G.modal('调试模式',`<div class="modal-body"><p>输入口令，打开旅程编辑工作台。</p><form id="debug-login">${field('调试口令','<input id="debug-password" type="password" autocomplete="off" required placeholder="输入口令" aria-describedby="password-error">')}<div class="form-error" id="password-error" role="alert"></div><div class="modal-actions"><button type="submit" class="primary-button">进入工作台</button></div></form></div>`,{eyebrow:'DEVELOPER ACCESS'});
   G.$('#debug-password').focus();G.$('#debug-login').onsubmit=e=>{e.preventDefault();if(G.$('#debug-password').value!==DEMO_CONFIG.debugPassword){G.$('#password-error').textContent='口令不正确，请重新输入。';G.$('#debug-password').value='';G.$('#debug-password').focus();return;}D.unlocked=true;G.closeModal();G.$('#debug-entry').classList.add('unlocked');D.open();};
  };
- D.open=()=>{if(!G.debugEnabled())return;D.draft=G.clone(G.profiles[G.theme]);D.baseline=JSON.stringify(D.draft);D.history=[];D.cursor=0;D.optionDraft=null;D.optionIndex=null;D.optionDirty=false;D.inspect=null;D.copyResult='';D.inputs={};D.floor=Math.min(D.floor,D.draft.maps.length-1);D.node=f().start;D.render();};
- D.close=()=>{if(isDirty()||D.optionDirty){G.toast('还有未保存的更改，请保存或使用「放弃更改」');return;}G.$('#editor-root').replaceChildren();G.$('#debug-entry').focus({preventScroll:true});};
+ D.open=()=>{if(!G.debugEnabled()||!D.unlocked)return;D.draft=G.clone(G.profiles[G.theme]);D.baseline=JSON.stringify(D.draft);D.history=[];D.cursor=0;D.optionDraft=null;D.optionIndex=null;D.optionDirty=false;D.inspect=null;D.copyResult='';D.inputs={};D.floor=Math.min(D.floor,D.draft.maps.length-1);D.node=f().start;D.render();};
+ D.close=()=>{if(isDirty()||D.optionDirty){G.toast('还有未保存的更改，请保存或使用「放弃更改」');return;}G.$('#editor-root').replaceChildren();D.unlocked=false;G.$('#debug-entry').classList.remove('unlocked');G.$('#debug-entry').focus({preventScroll:true});};
  D.render=()=>{
-  if(!G.debugEnabled())return;
+  if(!G.debugEnabled()||!D.unlocked)return;
   G.$('#editor-root').innerHTML=`<div class="editor-backdrop"><section class="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title" tabindex="-1"><header class="editor-header"><div><small>DEVELOPER WORKSPACE / ${E(DEMO_THEMES[G.theme].short)}</small><h2 id="editor-title">旅程编辑工作台</h2></div><span class="dirty-mark" id="editor-dirty"></span><button class="close-button" aria-label="关闭工作台">×</button></header><nav class="editor-tabs" aria-label="编辑类别">${[['map','地图编辑'],['copy','文案编辑'],['assets','配置与资源']].map(([id,title])=>`<button data-editor-tab="${id}" class="${D.tab===id?'active':''}" aria-pressed="${D.tab===id}">${title}</button>`).join('')}</nav><div class="editor-body" id="editor-body"></div><footer class="editor-footer"><span class="hint">修改保存在草稿中；保存后应用并重新启程。</span><button class="secondary-button" id="editor-discard">放弃更改</button><button class="secondary-button" id="editor-undo">${G.icon('undo')}撤销</button><button class="secondary-button" id="editor-redo">${G.icon('redo')}重做</button><button class="primary-button" id="editor-save">保存并重新启程</button></footer></section></div>`;
   G.$('.close-button',G.$('#editor-root')).onclick=D.close;G.$$('[data-editor-tab]').forEach(b=>b.onclick=()=>{if(!flush())return;D.tab=b.dataset.editorTab;D.render();});G.$('#editor-discard').onclick=()=>{D.draft=JSON.parse(D.baseline);D.optionDirty=false;D.close();};G.$('#editor-save').onclick=save;G.$('#editor-undo').onclick=D.undo;G.$('#editor-redo').onclick=D.redo;
   if(D.tab==='map')renderMap();else if(D.tab==='copy')renderCopy();else renderAssets();updateStatus();G.$('.editor').focus({preventScroll:true});
@@ -91,7 +92,20 @@ window.Editor=(()=>{
  }
  function renderJourneyPreview(){const index=D.inspect,h=G.session.history[index-1];if(!h)return;const s=h.after,floor=G.maps[s.floor],node=floor.nodes.find(n=>n.id===(s.active||s.current)),details=Object.entries(h.details||{}).filter(([,v])=>v!=null).map(([key,value])=>`<span>${E({choice:'选项序号',label:'选择',operator:'干员',row:'行',column:'列',direction:'朝向',killed:'击退',leaked:'漏过',price:'花费',asset:'资产',quantity:'数量',item:'商品',effects:'资源变化',relic:'收藏品',hope:'希望',ingots:'源石锭',node:'节点'}[key]||key)}：${E(key==='operator'?(G.operators[value]?.name||value):key==='relic'?(G.relics[value]?.name||value):key==='direction'?({left:'左',right:'右',up:'上',down:'下'}[value]||value):key==='asset'?(G.assets().find(a=>a.id===value)?.name||value):key==='item'?({supply:'应急补给',hope:'招募凭证',shell:'潮汐的赠礼',lamp:'不熄的灯'}[value]||value):key==='choice'?Number(value)+1:typeof value==='object'?Object.entries(value).map(([k,v])=>`${{life:'生命',maxLife:'生命上限',hope:'希望',ingots:'源石锭'}[k]||k} ${v>0?'+':''}${v}`).join('、')||'无':value)}</span>`).join('');G.$('#journey-preview').innerHTML=`<div class="journey-preview"><b>第 ${index} 步 · ${E(h.label)}</b><p>${E(floor.id)} ${E(floor.title)}${node?' / '+E(node.id)+' '+E(node.title):''}</p><div class="journey-preview-resources"><span>生命 ${s.resources.life}/${s.resources.maxLife}</span><span>希望 ${s.resources.hope}</span><span>源石锭 ${s.resources.ingots}</span></div><p>${E(resourceDiff(h.before,h.after))}</p><p>编队：${s.squad.map(id=>G.operators[id].name).join('、')}<br>收藏品：${s.relics.map(id=>G.relics[id].name).join('、')||'无'}</p><div class="journey-detail-lines">${details}</div><button class="secondary-button" id="restore-step">恢复到此步</button></div>`;G.$('#restore-step').onclick=()=>{G.seek(index);renderAssets();G.toast(`已恢复到第 ${index} 步`);};}
  function download(value,name){const url=URL.createObjectURL(new Blob([value],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
- document.addEventListener('DOMContentLoaded',()=>{G.$('#debug-entry').hidden=!G.debugEnabled();if(!G.debugEnabled())return;G.$('#debug-entry').onclick=D.request;G.$('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>8000000)throw Error('配置文件不能超过 8 MB');D.importConfig(await file.text());}catch(error){G.toast('导入失败：'+error.message.slice(0,160));}e.target.value='';};});
- document.addEventListener('keydown',e=>{if(G.debugEnabled()&&(e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='d'){e.preventDefault();if(!G.$('.editor')&&!G.$('.battle-field'))D.request();}if(e.key==='Escape'&&G.$('.editor'))D.close();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&G.$('.editor')){e.preventDefault();e.shiftKey?D.redo():D.undo();}});
+ const revealKeys=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];let revealIndex=0,lastRevealKey=0;
+ function resetReveal(){revealIndex=0;lastRevealKey=0;}
+ function trackReveal(e){
+  if(!G.debugEnabled()||D.revealed){resetReveal();return;}
+  if(e.repeat)return;
+  const target=e.target,typing=target?.isContentEditable||target?.closest?.('input,textarea,select,[role="textbox"],[role="combobox"],[role="spinbutton"]');
+  if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||typing||document.documentElement.classList?.contains('is-loading')||G.$('.modal')||G.$('.editor')||G.$('.battle-field')||!G.$('.map-main')){resetReveal();return;}
+  const now=Number.isFinite(e.timeStamp)?e.timeStamp:Date.now();if(revealIndex&&now-lastRevealKey>2000)revealIndex=0;
+  revealIndex=e.key===revealKeys[revealIndex]?revealIndex+1:e.key===revealKeys[0]?1:0;lastRevealKey=now;
+  if(revealIndex===revealKeys.length){D.revealed=true;resetReveal();G.$('#debug-entry').hidden=false;G.toast('调试模式入口已显示');}
+ }
+ document.addEventListener('DOMContentLoaded',()=>{G.$('#debug-entry').hidden=true;if(!G.debugEnabled())return;G.$('#debug-entry').onclick=D.request;G.$('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>8000000)throw Error('配置文件不能超过 8 MB');D.importConfig(await file.text());}catch(error){G.toast('导入失败：'+error.message.slice(0,160));}e.target.value='';};});
+ // Observe the sequence without consuming arrows or changing browser scrolling.
+ document.addEventListener('keydown',trackReveal,{passive:true});window.addEventListener?.('blur',resetReveal);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G.$('.editor'))D.close();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&G.$('.editor')){e.preventDefault();e.shiftKey?D.redo():D.undo();}});
  D.snapshot=()=>G.clone(D.draft);return D;
 })();
