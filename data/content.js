@@ -1,4 +1,3 @@
-/* 网站默认内容：编辑后可通过工作台复制完整配置，保存为本文件发布。 */
 window.DEMO_CONTENT = {
   "format": "abyssal-echo-config",
   "schemaVersion": 3,
@@ -361,8 +360,6 @@ window.DEMO_CONTENT = {
       "copy": {
         "brand": "火山假日",
         "brandIdentifier": "STEAM & DAYDREAMS",
-        "expeditionTitle": "云间小憩",
-        "expeditionSubtitle": "让蒸汽带走尚未说出口的梦。",
         "sideQuote": "山巅有云，街角有歌。\n假期足够容纳一次远行。",
         "mapHint": "选择亮起的节点，继续你的探索。",
         "mapStart": "假日入口",
@@ -710,8 +707,6 @@ window.DEMO_CONTENT = {
       "copy": {
         "brand": "酸橙行旅",
         "brandIdentifier": "ROADS & POSTCARDS",
-        "expeditionTitle": "沿风而行",
-        "expeditionSubtitle": "把下一站写在明信片背面。",
         "sideQuote": "道路将名字连成故事。\n阳光会替你收好每一页。",
         "mapHint": "选择亮起的节点，继续你的探索。",
         "mapStart": "启程处",
@@ -1121,8 +1116,6 @@ window.DEMO_CONTENT = {
       "copy": {
         "brand": "深蓝回响",
         "brandIdentifier": "INTEGRATED STRATEGIES",
-        "expeditionTitle": "向深蓝处",
-        "expeditionSubtitle": "在潮汐吞没名字之前。",
         "sideQuote": "海洋记得每一个归来的人。\n也记得每一个没有归来的人。",
         "mapHint": "选择亮起的节点，继续你的探索。",
         "mapStart": "登陆点",

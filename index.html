@@ -34,20 +34,20 @@
     })();
   </script>
   <link rel="icon" href="assets/icons/emblem.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=4.0">
-  <link rel="stylesheet" href="css/themes.css?v=4.0">
-  <script defer src="data/config.js?v=4.0"></script>
-  <script defer src="js/loading.js?v=4.0"></script>
-  <script defer src="data/assets-inline.js?v=4.0"></script>
-  <script defer src="data/assets.js?v=4.0"></script>
-  <script defer src="data/operators.js?v=4.0"></script>
-  <script defer src="data/content.js?v=4.0"></script>
-  <script defer src="data/theme-migration.js?v=4.0"></script>
-  <script defer src="data/themes.js?v=4.0"></script>
-  <script defer src="js/engine.js?v=4.0"></script>
-  <script defer src="js/battle.js?v=4.0"></script>
-  <script defer src="js/editor.js?v=4.0"></script>
-  <script defer src="js/app.js?v=4.0"></script>
+  <link rel="stylesheet" href="css/style.css?v=4.1">
+  <link rel="stylesheet" href="css/themes.css?v=4.1">
+  <script defer src="data/config.js?v=4.1"></script>
+  <script defer src="js/loading.js?v=4.1"></script>
+  <script defer src="data/assets-inline.js?v=4.1"></script>
+  <script defer src="data/assets.js?v=4.1"></script>
+  <script defer src="data/operators.js?v=4.1"></script>
+  <script defer src="data/content.js?v=4.1"></script>
+  <script defer src="data/theme-migration.js?v=4.1"></script>
+  <script defer src="data/themes.js?v=4.1"></script>
+  <script defer src="js/engine.js?v=4.1"></script>
+  <script defer src="js/battle.js?v=4.1"></script>
+  <script defer src="js/editor.js?v=4.1"></script>
+  <script defer src="js/app.js?v=4.1"></script>
 </head>
 <body>
   <div id="startup-loader" class="startup-loader" role="status" aria-live="polite">
@@ -66,8 +66,6 @@
     <div class="game-layout">
       <aside class="sidebar">
         <div class="expedition-label">EXPEDITION / 远眺</div>
-        <h1 data-copy="expeditionTitle">云间小憩</h1>
-        <p class="sidebar-sub" data-copy="expeditionSubtitle">让蒸汽带走尚未说出口的梦。</p>
         <div class="chapter-list" id="chapters"></div>
         <div class="sidebar-section-heading"><span>行动编队</span><button class="text-button" id="squad-button">查看编队 <span>+</span></button></div>
         <div class="squad-list" id="squad-list"></div>
@@ -81,7 +79,7 @@
         <div class="map-bottom"><div class="legend" id="legend"></div><button class="text-button log-button" id="log-button"><span data-icon="log"></span> 回忆</button></div>
       </main>
     </div>
-    <footer class="statusbar"><span><i></i> <span>通讯连接正常</span> <span class="footer-divider">/</span> <span id="save-status">坐标已自动保存</span></span><span class="footer-right"><button hidden id="debug-entry" class="debug-entry" title="调试模式"><span data-icon="settings"></span> 调试模式</button></span></footer>
+    <footer class="statusbar"><span><i></i> <span>通讯连接正常</span> <span class="footer-divider">/</span> <span id="save-status">坐标已自动保存</span></span><span class="footer-right" id="journey-controls" hidden><button hidden id="journey-undo" class="debug-entry" title="退回旅程上一步" disabled><span data-icon="undo"></span> 上一步</button><span class="footer-divider" aria-hidden="true">/</span><button hidden id="journey-redo" class="debug-entry" title="恢复旅程下一步" disabled><span data-icon="redo"></span> 下一步</button><span class="footer-divider" aria-hidden="true">/</span><button hidden id="debug-entry" class="debug-entry" title="工作台"><span data-icon="settings"></span> 工作台</button></span></footer>
   </div>
   <div id="modal-root"></div>
   <div id="editor-root"></div>
