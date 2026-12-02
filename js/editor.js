@@ -104,7 +104,7 @@ window.Editor=(()=>{
     <p class="hint">每个主题是一套独立的背景、文案、地图与旅程。切换前请保存或放弃当前编辑草稿。</p>
    </section>
    <section class="editor-section" id="journey-record"><h3 class="editor-section-title">旅程记录</h3>
-    <p class="hint">种子 ${E(G.session.seed)} · 当前第 ${G.session.cursor} / ${history.length} 步。</p>
+    <p class="hint">种子 ${E(G.session.seed)}${G.session.shortCode?` · 旅程 ${E(G.session.shortCode)}`:''} · 当前第 ${G.session.cursor} / ${history.length} 步。</p>
     <div class="journey-timeline">${history.map((h,i)=>`<button class="journey-step ${i>=G.session.cursor?'future':''} ${D.inspect===i+1?'active':''}" data-history="${i+1}"><span>${String(i+1).padStart(2,'0')}</span><span><b>${E(h.label)}</b><small>${E(h.floorId)}${h.nodeId?' / '+E(h.nodeId):''} · ${E(resourceDiff(h.before,h.after))}</small></span>${i+1===G.session.cursor?'<em>当前</em>':''}</button>`).join('')||'<p class="hint">开始探索后，这里会逐步记录每次选择与操作。</p>'}</div><div id="journey-preview"></div>
    </section>
    <section class="editor-section" id="journey-transfer"><h3 class="editor-section-title">旅程复制与导入</h3>

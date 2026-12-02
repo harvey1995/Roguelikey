@@ -71,7 +71,8 @@ window.Game = (()=>{
   return true;
  };
  G.validSession=(s,maps,theme)=>{
-  if(!keysAre(s,['theme','seed','configSignature','initial','state','history','cursor'])||s.theme!==theme||typeof s.seed!=='string'||s.configSignature!==JSON.stringify(maps)||!Array.isArray(s.history)||s.history.length>1000||!Number.isInteger(s.cursor)||s.cursor<0||s.cursor>s.history.length)return false;
+  const fields=['theme','seed','configSignature','initial','state','history','cursor'];if(record(s)&&Object.hasOwn(s,'shortCode')){if(typeof s.shortCode!=='string'||!/^[A-Za-z0-9_-]{1,32}$/.test(s.shortCode))return false;fields.push('shortCode');}
+  if(!keysAre(s,fields)||s.theme!==theme||typeof s.seed!=='string'||s.configSignature!==JSON.stringify(maps)||!Array.isArray(s.history)||s.history.length>1000||!Number.isInteger(s.cursor)||s.cursor<0||s.cursor>s.history.length)return false;
   const valid=state=>G.validState(state,maps,theme)&&state.seed===s.seed;
   return valid(s.initial)&&valid(s.state)&&s.history.every(h=>record(h)&&typeof h.label==='string'&&valid(h.before)&&valid(h.after));
  };
@@ -117,7 +118,7 @@ window.Game = (()=>{
  G.journeyCode=()=>{const bytes=new TextEncoder().encode(JSON.stringify(G.journeyPayload()));let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return 'KEY:'+btoa(raw);};
  G.importJourney=text=>{
   if(typeof text!=='string'||text.length>12000000)throw Error('旅程进度格式或大小无效。');
-  const raw=text.trim();if(!raw.startsWith('KEY:'))throw Error('请粘贴 KEY: 开头的旅程进度。');
+  const raw=text.trim();if(!raw.startsWith('KEY:'))throw Error('请粘贴旅程进度。');
   let data;try{data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(raw.slice(4)),c=>c.charCodeAt(0))));}catch{throw Error('无法识别旅程进度，请检查是否完整复制。');}
   if(!keysAre(data,['format','theme','config','session'])||data.format!=='abyssal-echo-journey'||!DEMO_THEMES[data.theme])throw Error('旅程进度格式无效。');
   const config=G.normalize(data.config),errors=G.validate(config),session=data.session;if(errors.length)throw Error(errors.join('\n'));if(!G.validSession(session,config.maps,data.theme))throw Error('旅程记录缺失或包含无效步骤。');

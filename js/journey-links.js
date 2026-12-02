@@ -13,14 +13,15 @@
   const progress=links[code];
   if(typeof progress!=='string'||!progress.startsWith('KEY:'))return '短链对应的旅程进度无效。';
   try{G.importJourney(progress);}catch{return '短链对应的旅程进度无效。';}
+  G.session.shortCode=code;G.save();
   // Consume a successful link once; later refreshes resume the saved journey.
   try{
    const url=new URL(window.location.href);url.hash='';
    window.history.replaceState(window.history.state,'',url.href);
   }catch{
-   return '已载入短链旅程；刷新前请移除地址中的短码，避免重新载入。';
+   return '已载入旅程；刷新前请移除地址中的短码，避免重新载入。';
   }
-  return `已载入短链旅程 · ${code}`;
+  return `已载入旅程 · ${code}`;
  };
  window.addEventListener('hashchange',()=>{
   if(!isLink())return;
