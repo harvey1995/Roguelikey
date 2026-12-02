@@ -6,7 +6,7 @@
 .map-canvas>.map-label-band{position:absolute;inset:auto 18px 7%;z-index:0;min-height:0;padding:0;pointer-events:none;gap:24px}
 .map-label-band .map-start-label,.map-label-band .map-end-label{color:rgba(var(--ui-muted-rgb),.85);line-height:1.7}
 .map-label-band b{color:rgba(var(--ui-text-rgb),.68);font-weight:400;line-height:1.6}
-#map-lines,#map-nodes{z-index:1;height:84%}
+#map-lines,#map-nodes{z-index:1;inset:44px 36px 88px;width:calc(100% - 72px);height:calc(100% - 132px)}
 .map-watermark{color:rgba(var(--ui-text-rgb),.025)}
 .map-canvas:before{background-image:radial-gradient(rgba(var(--ui-border-rgb),.14) .7px,transparent .7px)}
 
@@ -121,7 +121,7 @@ body{background:rgb(var(--ui-ground-rgb));color:var(--ink)}
 .editor-section p{color:var(--muted)}
 .editor-section code{background:rgb(var(--ui-field-rgb));color:var(--cyan)}
 
-@media(max-width:760px){#map-lines,#map-nodes{height:80%}}
+
 
 /* Keep the UI crisp while softening the independent scenery layer. */
 .world-bg>img{inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);filter:blur(10px)}

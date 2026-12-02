@@ -2,20 +2,38 @@
 (()=>{
  const G=Game,E=G.escape;
  G.applyTheme=()=>{const t=G.profiles[G.theme];window.DEMO_LOADING?.setColors(t.colors);document.documentElement.dataset.theme=G.theme;for(const[k,v]of Object.entries(t.colors))document.documentElement.style.setProperty('--'+k,v);DEMO_ASSETS.setImage(G.$('#world-background-image'),t.background);document.documentElement.style.setProperty('--battle-bg',`url("${DEMO_ASSETS.imageSource(DEMO_ASSETS.backgrounds.battle)}")`);};
+ // Keep portrait and mask elements alive when only the map selection changes.
+ let squadSignature='';
+ G.renderSquad=()=>{
+  const signature=JSON.stringify(G.sortedSquad().map(id=>[id,G.operators[id].name,G.operators[id].role,DEMO_ASSETS.portraits[id]]));
+  if(signature===squadSignature)return;
+  G.$('#squad-list').innerHTML=G.sortedSquad().map(id=>{const o=G.operators[id];return `<button class="squad-mini" data-operator="${id}" aria-label="查看 ${o.name}">${G.portrait(id,o.name+'档案肖像')}<span class="squad-mini-copy"><b>${o.name}</b><small>${o.role}</small></span></button>`;}).join('');G.$$('.squad-mini').forEach(b=>b.onclick=()=>G.showSquad());
+  squadSignature=signature;
+ };
+ G.selectNode=id=>{
+  if(!G.floor().nodes.some(n=>n.id===id))return;
+  G.selected=id;
+  G.$$('.map-node').forEach(button=>{const selected=button.dataset.node===id;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));});
+  G.renderNodeDetail();
+ };
+ G.renderNodeDetail=()=>{
+  const f=G.floor(),available=G.available();
+  const n=f.nodes.find(n=>n.id===G.selected)||f.nodes[0],ready=available.includes(n.id),active=G.run.active===n.id,terminal=!G.run.active&&G.run.current===n.id&&!n.links.length&&!G.run.finished&&!G.run.failed;
+  let action=active?G.copy.resumeNode:ready?G.copy[['elite','boss'].includes(n.type)?'enterBattle':'enterEvent']:G.run.active?G.copy.blocked:G.run.visited.includes(n.id)?G.copy.completed:G.copy.unavailable;if(terminal)action='前往下一层';if(G.run.finished)action='查看远征结局';if(G.run.failed)action='重新启程';
+  G.$('#node-detail').innerHTML=`<div class="detail-symbol">${G.icon(n.type)}</div><div class="detail-copy"><small>${E(n.identifier||G.types[n.type].en)}</small><h3>${E(n.title)}${!active&&ready?'<span class="detail-badge">可进入</span>':''}</h3><p>${E(n.description||G.copy.mapHint)}</p></div><button id="enter-node" class="${ready||terminal||G.run.finished?'primary-button':'secondary-button'}" ${!ready&&!terminal&&!G.run.finished&&!G.run.failed?'disabled':''}>${E(action)}</button>`;
+  G.$('#enter-node').onclick=()=>{if(G.run.finished)G.showEnding();else if(G.run.failed)G.restart();else if(terminal)G.showNextFloor();else G.enterNode(n);};
+ };
  G.render=()=>{
   G.applyTheme();G.$$('[data-copy]').forEach(el=>el.textContent=G.copy[el.dataset.copy]??'');document.title=`${G.copy.brand} · 集成战略`;
   G.$('#resources').innerHTML=['life','hope','ingots'].map((k,i)=>`<div class="resource resource-${k}" title="${['目标生命归零则远征结束','用于招募干员','用于商店购物'][i]}"><span class="icon">${G.icon(k)}</span><span class="resource-data"><small>${['目标生命','希望','源石锭'][i]}</small><span class="resource-number"><b>${G.run.resources[k]}</b>${k==='life'?`<em>/ ${G.run.resources.maxLife}</em>`:''}</span></span></div>`).join('');
   G.$('#current-coordinate').textContent=G.currentCoordinates();
   G.$('#chapters').innerHTML=G.maps.map((f,i)=>`<div class="chapter-item ${i===G.run.floor?'active':i<G.run.floor?'done':''}"><span><b>${i<G.run.floor?'✓':String(f.serial).padStart(2,'0')}</b></span><p>${E(f.title)}<small>${i===G.run.floor?'EXPLORING':i<G.run.floor?'COMPLETED':'UNEXPLORED'}</small></p></div>`).join('');
-  G.$('#squad-list').innerHTML=G.sortedSquad().map(id=>{const o=G.operators[id];return `<button class="squad-mini" data-operator="${id}" aria-label="查看 ${o.name}">${G.portrait(id,o.name+'档案肖像')}<span class="squad-mini-copy"><b>${o.name}</b><small>${o.role}</small></span></button>`;}).join('');G.$$('.squad-mini').forEach(b=>b.onclick=()=>G.showSquad());G.$('#relic-count').textContent=`${String(G.run.relics.length).padStart(2,'0')} 件`;
+  G.renderSquad();G.$('#relic-count').textContent=`${String(G.run.relics.length).padStart(2,'0')} 件`;
   const f=G.floor(),available=G.available();G.$('#floor-eyebrow').textContent=`LAYER ${String(f.serial).padStart(2,'0')} / ${f.english||'UNCHARTED TERRITORY'}`;G.$('#floor-title').textContent=f.title;G.$('#floor-subtitle').textContent=f.subtitle||'';
   const progress=G.run.finished?100:Math.min(100,Math.round(G.run.visited.length/Math.max(1,longestPath(f))*100));G.$('#explore-number').innerHTML=`${String(progress).padStart(2,'0')}<span>%</span>`;G.$('#explore-bar').style.width=progress+'%';
   G.$('#map-lines').innerHTML=f.nodes.flatMap(n=>n.links.map(id=>{const t=f.nodes.find(x=>x.id===id);if(!t)return '';const traveled=G.run.visited.includes(n.id)&&G.run.visited.includes(id),open=n.id===G.run.current&&(id===G.run.active||available.includes(id));return `<path class="route-line ${traveled?'traveled':open?'open':''}" d="M${n.x*10},${n.y*5} C${(n.x+t.x)*5},${n.y*5} ${(n.x+t.x)*5},${t.y*5} ${t.x*10},${t.y*5}"/>`;})).join('');
-  G.$('#map-nodes').innerHTML=f.nodes.map(n=>{const active=G.run.active===n.id,status=active?'进行中':G.run.visited.includes(n.id)?'已完成':available.includes(n.id)?'可进入':'未抵达';return `<button class="map-node ${n.type} ${active?'in-progress':available.includes(n.id)?'available':G.run.visited.includes(n.id)?'visited':'locked'} ${n.id===G.selected?'selected':''}" style="left:${n.x}%;top:${n.y}%" data-node="${E(n.id)}" aria-label="${E(n.title)}，${G.types[n.type].label}，${status}" aria-pressed="${n.id===G.selected}"><span class="node-diamond">${G.icon(n.type)}${active?`<span class="node-status-marker">${G.icon('clock')}</span>`:''}</span><span>${G.types[n.type].label}</span></button>`;}).join('');G.$$('.map-node').forEach(b=>b.onclick=()=>{G.selected=b.dataset.node;G.render();});
-  const n=f.nodes.find(n=>n.id===G.selected)||f.nodes[0],ready=available.includes(n.id),active=G.run.active===n.id,terminal=!G.run.active&&G.run.current===n.id&&!n.links.length&&!G.run.finished&&!G.run.failed;
-  let action=active?G.copy.resumeNode:ready?G.copy[['elite','boss'].includes(n.type)?'enterBattle':'enterEvent']:G.run.active?G.copy.blocked:G.run.visited.includes(n.id)?G.copy.completed:G.copy.unavailable;if(terminal)action='前往下一层';if(G.run.finished)action='查看远征结局';if(G.run.failed)action='重新启程';
-  G.$('#node-detail').innerHTML=`<div class="detail-symbol">${G.icon(n.type)}</div><div class="detail-copy"><small>${E(n.identifier||G.types[n.type].en)}</small><h3>${E(n.title)}${!active&&ready?'<span class="detail-badge">可进入</span>':''}</h3><p>${E(n.description||G.copy.mapHint)}</p></div><button id="enter-node" class="${ready||terminal||G.run.finished?'primary-button':'secondary-button'}" ${!ready&&!terminal&&!G.run.finished&&!G.run.failed?'disabled':''}>${E(action)}</button>`;
-  G.$('#enter-node').onclick=()=>{if(G.run.finished)G.showEnding();else if(G.run.failed)G.restart();else if(terminal)G.showNextFloor();else G.enterNode(n);};G.$('#legend').innerHTML=['elite','boss','event','recruit','shop','rest'].map(t=>`<span>${G.icon(t)}${G.types[t].label}</span>`).join('');G.save();
+  G.$('#map-nodes').innerHTML=f.nodes.map(n=>{const active=G.run.active===n.id,status=active?'进行中':G.run.visited.includes(n.id)?'已完成':available.includes(n.id)?'可进入':'未抵达';return `<button class="map-node ${n.type} ${active?'in-progress':available.includes(n.id)?'available':G.run.visited.includes(n.id)?'visited':'locked'} ${n.id===G.selected?'selected':''}" style="left:${n.x}%;top:${n.y}%" data-node="${E(n.id)}" aria-label="${E(n.title)}，${G.types[n.type].label}，${status}" aria-pressed="${n.id===G.selected}"><span class="node-diamond">${G.icon(n.type)}${active?`<span class="node-status-marker">${G.icon('clock')}</span>`:''}</span><span>${G.types[n.type].label}</span></button>`;}).join('');G.$$('.map-node').forEach(b=>b.onclick=()=>G.selectNode(b.dataset.node));
+  G.renderNodeDetail();G.$('#legend').innerHTML=['elite','boss','event','recruit','shop','rest'].map(t=>`<span>${G.icon(t)}${G.types[t].label}</span>`).join('');G.save();
  };
  function longestPath(f){const memo={};function walk(id){if(memo[id])return memo[id];const n=f.nodes.find(n=>n.id===id);return memo[id]=1+(n?.links.length?Math.max(...n.links.map(walk)):0);}return walk(f.start);}
  G.showSquad=(recruitNode=null)=>{
