@@ -41,9 +41,8 @@
 @media(max-width:760px){.node-diamond>.ui-icon,.map-node.boss .node-diamond>.ui-icon{width:21px;height:21px}.editor-node>.ui-icon{width:17px;height:17px}.property-toolbar>.form-field{margin:0}.field-control-row{gap:7px}.field-control-row>button{min-height:42px;font-size:.75rem;padding:8px 12px}}
 .detail-symbol>.ui-icon{width:32px;height:32px;stroke-width:1.65}.legend .ui-icon{stroke-width:1.65}
 /* one content width and shared journey/editor controls. */
-.editor .property-section,.editor .editor-section{width:100%;max-width:none;margin:0 0 24px;padding:24px}
+.editor .property-section,.editor .editor-section{width:100%;max-width:none}
 .editor .copy-section{max-width:none;margin-left:0;margin-right:0}
-.editor .form-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .editor .form-field,.editor .form-row .form-field{min-width:0}
 .editor .form-field input,.editor .form-field select,.editor .form-field textarea{width:100%;max-width:100%;box-sizing:border-box}
 .editor .import-text{min-height:160px;resize:vertical}
@@ -58,8 +57,6 @@
 .editor .option-actions .secondary-button{margin:0}
 .editor .copy-result-box textarea{width:100%;max-width:100%;min-width:0;overflow:auto}
 @media(max-width:760px){
- .editor .property-section,.editor .editor-section{padding:16px;margin-bottom:16px}
- .editor .form-row{grid-template-columns:minmax(0,1fr);gap:0}
  .editor-header{flex-wrap:wrap;gap:12px}
  .editor-heading{flex:1 1 100%}
  .editor-header-actions{width:100%;margin-left:0;gap:8px}
@@ -92,4 +89,43 @@
  .editor-header-actions{width:auto;margin-left:auto;flex-direction:column;align-items:flex-end;gap:6px}
  .editor-header-actions .dirty-mark{margin:0;font-size:.6rem}
  .editor .copy-file-actions .secondary-button{min-height:40px}
+}
+
+/* Shared workspace spacing: labels, fields, groups, folds and sections. */
+.editor{--workspace-label-gap:8px;--workspace-fold-gap:12px;--workspace-content-gap:20px;--workspace-section-gap:24px;--workspace-section-padding:24px}
+.editor #editor-body{display:flex;flex-direction:column;gap:var(--workspace-section-gap)}
+.editor .property-section,.editor .editor-section{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--workspace-content-gap);padding:var(--workspace-section-padding);margin:0;flex:none;min-width:0}
+.editor .property-section>.editor-section-title,.editor .editor-section>.editor-section-title{margin:0}
+.editor #node-fields,.editor .copy-fields,.editor .option-edit-box,.editor .import-box,.editor .copy-result-content,.editor .journey-preview{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--workspace-content-gap);min-width:0}
+.editor .form-field,.editor .form-row .form-field{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--workspace-label-gap);margin:0;min-width:0}
+.editor .form-field>span{display:block;margin:0}
+.editor .form-field input,.editor .form-field select,.editor .form-field textarea,.editor .option-resource-grid input{display:block}
+.editor .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--workspace-content-gap);margin:0;min-width:0;align-items:start}
+.editor .property-toolbar,.editor .property-toolbar>.form-field,.editor .editor-map{margin:0}
+.editor .field-control-row{gap:var(--workspace-label-gap)}
+.editor .links-list{margin:0;gap:var(--workspace-label-gap)}
+.editor .event-option-list{margin:0;gap:var(--workspace-label-gap)}
+.editor .event-option{gap:var(--workspace-label-gap)}
+.editor .option-edit-box{padding:var(--workspace-section-padding);margin:0}
+.editor .option-resource-grid{margin:0;row-gap:var(--workspace-label-gap);column-gap:var(--workspace-content-gap)}
+.editor .option-actions,.editor .config-actions,.editor .copy-file-actions{display:flex;flex-wrap:wrap;gap:var(--workspace-label-gap);margin:0}
+.editor .editor-section .secondary-button,.editor .option-actions .secondary-button{margin:0}
+.editor .editor-section>button,.editor .journey-preview>button{justify-self:start;max-width:100%}
+.editor .import-box,.editor .copy-result-box{margin:0;padding:var(--workspace-content-gap) 0 0}
+.editor .copy-result-box{display:block}
+.editor .copy-result-box>summary{margin:0;padding:0}
+.editor .copy-result-content{margin-top:var(--workspace-fold-gap)}
+.editor .editor-validation,.editor .form-error{margin:0}
+.editor .editor-validation:empty,.editor .form-error:empty,.editor .hint:empty,.editor #journey-preview:empty,.editor .journey-detail-lines:empty{display:none}
+.editor .editor-section p,.editor .journey-preview p,.editor .editor-note{margin:0}
+.editor .journey-timeline{margin:0;gap:var(--workspace-label-gap)}
+.editor .journey-step{gap:var(--workspace-label-gap)}
+.editor .journey-step small{margin-top:var(--workspace-label-gap)}
+.editor .journey-preview{padding:var(--workspace-section-padding)}
+.editor .journey-preview-resources{flex-wrap:wrap;gap:var(--workspace-content-gap)}
+.editor .journey-detail-lines{margin:0;gap:var(--workspace-label-gap)}
+.editor .editor-footer{gap:var(--workspace-label-gap)}
+@media(max-width:760px){
+ .editor{--workspace-section-gap:16px;--workspace-section-padding:16px}
+ .editor .form-row{grid-template-columns:minmax(0,1fr)}
 }
