@@ -69,7 +69,7 @@ window.Editor=(()=>{
  function save(){if(!valid())return;try{G.applyContent(D.draft);D.baseline=JSON.stringify(D.draft);D.close();G.toast(G.storageOK?'配置已保存，新的旅程已启程':'当前会话已应用，请复制配置留存');}catch(e){G.toast(e.message);}}
  D.importConfig=text=>{
   if(!G.debugEnabled())throw Error('工作台已关闭');if(!D.unlocked)throw Error('请先进入工作台。');
-  const raw=G.parseContent(text),data=G.normalize(raw.profiles?.[G.theme]||raw,G.theme),errors=G.validate(data);
+  const raw=G.parseContent(text),data=G.normalize(raw.profiles[G.theme]),errors=G.validate(data);
   if(errors.length)throw Error(errors.join('\n'));
   if(raw.profiles){data.themeProfiles={};for(const[id,profile]of Object.entries(raw.profiles)){if(!DEMO_THEMES[id])throw Error('配置包含未知主题。');const normalized=G.normalize(profile,id),issues=G.validate(normalized);if(issues.length)throw Error(issues.join('\n'));data.themeProfiles[id]=normalized;}}
   D.change(()=>{D.draft=data;D.floor=0;D.node=f().start;D.optionDirty=false;D.optionDraft=null;});D.showConfigImport=false;D.configError='';D.render();G.toast('配置已载入草稿，保存后应用');

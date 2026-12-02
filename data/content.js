@@ -1,6 +1,5 @@
 window.DEMO_CONTENT = {
   "format": "abyssal-echo-config",
-  "schemaVersion": 3,
   "profiles": {
     "volcano": {
       "maps": [
@@ -404,8 +403,7 @@ window.DEMO_CONTENT = {
         "ui-cyan-rgb": "161,215,227",
         "ui-text-rgb": "250,236,232",
         "ui-on-accent": "#35212b"
-      },
-      "themePackVersion": 3
+      }
     },
     "lime": {
       "maps": [
@@ -751,8 +749,7 @@ window.DEMO_CONTENT = {
         "ui-cyan-rgb": "182,216,162",
         "ui-text-rgb": "243,240,223",
         "ui-on-accent": "#242915"
-      },
-      "themePackVersion": 3
+      }
     },
     "blue": {
       "maps": [
@@ -1160,8 +1157,7 @@ window.DEMO_CONTENT = {
         "ui-cyan-rgb": "135,212,207",
         "ui-text-rgb": "232,237,235",
         "ui-on-accent": "#16292b"
-      },
-      "themePackVersion": 3
+      }
     }
   }
 };

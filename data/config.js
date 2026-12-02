@@ -3,7 +3,7 @@ window.DEMO_CONFIG = {
  debugEnabled:1,
  debugPassword:' ', // 一个半角空格，不是空字符串。
  defaultTheme:'volcano',
- storagePrefix:'abyssal-echo-v1',
+ storagePrefix:'abyssal-echo',
  initialResources:{life:12,maxLife:12,hope:6,ingots:10},
  initialSquad:['vanguard','guard','sniper'],
  autoSave:true,
